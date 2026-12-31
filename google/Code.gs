@@ -18,7 +18,10 @@ function doPost(e) {
     if (d.website) return antwort({ ok: true, nr: '–' }); // Spam-Falle
     const sh = blatt();
     const jahr = new Date().getFullYear();
-    const nr = 'T-' + jahr + '-' + String(sh.getLastRow()).padStart(3, '0');
+    const props = PropertiesService.getScriptProperties();
+    const zaehler = Math.max(Number(props.getProperty('zaehler_' + jahr) || 0), 0) + 1;
+    props.setProperty('zaehler_' + jahr, String(zaehler));
+    const nr = 'T-' + jahr + '-' + String(zaehler).padStart(3, '0');
 
     const links = [];
     (d.fotos || []).slice(0, 3).forEach((url, i) => {
